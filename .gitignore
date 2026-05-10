@@ -1,0 +1,12 @@
+# Güvenlik ve Sanal Ortam
+venv/
+.env
+
+# Python Önbellek Dosyaları
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Test Önbellek Dosyaları
+.pytest_cache/

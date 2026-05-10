@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    build: . # Yukarıdaki Dockerfile'ı kullanıp imajı oluşturur
+    container_name: scraper_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ecommercedb
+    ports:
+      - "5433:5432"
+    # Postgres başlarken pg_cron'u zorla başlatıyoruz
+    command: >
+      postgres 
+      -c shared_preload_libraries='pg_cron' 
+      -c cron.database_name='ecommercedb'
+    volumes:
+      # Veritabanı ilk kez açıldığında tabloları otomatik oluşturması için
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      # Verilerin kalıcı olması için 
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
